@@ -110,7 +110,7 @@ t "its button" is ambient c mode
 keys G k k k k k k k
 keys : "connect Living" Enter
 t "connect a device" got "2 3c 02 01 41 41 3a 42 42 3a 43 43 3a 30 30 3a 30 30 3a 30 33"
-line=$(screen | grep -n "Living room" | cut -d: -f1)
+line=$(screen | grep -n "Living room" | head -1 | cut -d: -f1)
 click 0 70 "$line"
 t "click disconnects it" got "2 3c 02 00 41 41 3a 42 42 3a 43 43 3a 30 30 3a 30 30 3a 30 33"
 keys x
