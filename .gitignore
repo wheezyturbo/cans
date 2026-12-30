@@ -1,0 +1,5 @@
+cans
+cans.exe
+config.h
+*.tar.gz
+__pycache__

@@ -1,0 +1,72 @@
+.Dd December 30, 2026
+.Dt CANS 1
+.Os
+.Sh NAME
+.Nm cans
+.Nd control panel for Sony WH-CH720N headphones
+.Sh SYNOPSIS
+.Nm
+.Op Fl a Ar address
+.Op Ar command Op Ar value ...
+.Nm
+.Op Fl a Ar address
+.Fl s
+.Nm
+.Fl v
+.Sh DESCRIPTION
+Without a command,
+.Nm
+opens the panel; press ? inside for all keys.
+With one, it changes a setting, or prints it when no value is given.
+A command goes through the open panel if there is one.
+.Bl -tag -width Ds
+.It Fl a Ar address
+Use the headphones with this Bluetooth address instead of searching.
+.It Fl s
+Print the battery level and the noise control mode.
+.It Fl v
+Print the version.
+.El
+.Sh COMMANDS
+.Bl -tag -width Ds
+.It Cm mode nc | ambient | off
+.It Cm ambient Ar 1-20
+Ambient sound level.
+.It Cm voice on | off
+Let voices through in ambient mode.
+.It Cm eq Ar preset | level ...
+A preset, or a level from \-10 to 10 for every band, clear bass first.
+.It Cm bass Ar level
+.It Cm dsee on | off
+.It Cm priority quality | stable
+.It Cm volume Ar 0-30 | +n | -n
+.It Cm multipoint on | off
+Two devices at once.
+.It Cm pairing on | off
+.It Cm connect | disconnect Ar device
+A name, the start of one, or an address.
+.It Cm button nc-ambient-off | nc-ambient | nc-off | ambient-off
+What the NC/AMB button switches between.
+.It Cm assistant Ar name
+.It Cm autooff Ar minutes | Cm never
+.It Cm guidance on | off , guidance-volume Ar level
+.It Cm play , pause , playpause , next , prev
+.It Cm reset
+Reset every setting; paired devices are kept.
+.It Cm poweroff
+.It Cm status
+Print everything.
+.El
+.Pp
+Settings with a list of choices also take
+.Cm next ,
+.Cm prev
+and
+.Cm toggle .
+.Sh FILES
+.Bl -tag -width Ds
+.It Pa $XDG_RUNTIME_DIR/cans.sock
+Where the open panel takes commands, one line per connection.
+.El
+.Sh EXIT STATUS
+.Ex -std
